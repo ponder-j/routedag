@@ -1,0 +1,73 @@
+{
+  "title": "实验结果复现",
+  "nodes": [
+    {
+      "id": "result",
+      "label": "复现实验",
+      "routes": [
+        {
+          "label": "从源码运行",
+          "to": ["build", "data"]
+        },
+        {
+          "label": "使用容器",
+          "to": ["image", "data"]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "构建程序",
+      "routes": [
+        {
+          "label": "本地编译",
+          "to": ["source", "env"]
+        },
+        {
+          "label": "远程构建",
+          "to": ["source", "ci"]
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "label": "容器镜像",
+      "routes": [
+        {
+          "label": "构建镜像",
+          "to": ["source", "env"]
+        },
+        {
+          "label": "拉取已发布版本"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "数据集",
+      "routes": [
+        {
+          "label": "下载并核对",
+          "to": ["hash"]
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "label": "构建服务"
+    },
+    {
+      "id": "source",
+      "label": "源码版本"
+    },
+    {
+      "id": "env",
+      "label": "运行环境"
+    },
+    {
+      "id": "hash",
+      "label": "校验和",
+      "status": "success"
+    }
+  ]
+}

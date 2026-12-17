@@ -1,0 +1,55 @@
+{
+  "name": "routedag",
+  "version": "0.1.0",
+  "description": "Turn JSON dependencies and alternative routes into layered, interactive SVG diagrams.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ponder-j",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ponder-j/routedag.git"
+  },
+  "keywords": [
+    "dag",
+    "graph-layout",
+    "visualization",
+    "svg",
+    "dependencies",
+    "hypergraph"
+  ],
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./schema.json": "./schema.json"
+  },
+  "bin": {
+    "routedag": "./skills/routedag/scripts/render.mjs"
+  },
+  "files": [
+    "src/",
+    "skills/routedag/",
+    "schema.json",
+    "examples/",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --strict --noEmit --module nodenext --target es2022 test/types.ts",
+    "check": "npm test && npm run typecheck && npm run build",
+    "format": "prettier --write src scripts skills/routedag/scripts test demo examples package.json schema.json"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

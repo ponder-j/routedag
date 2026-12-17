@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RouteDAG · 自动全图</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --stroke: #d5e1e7;
+      --accent: #067462;
+      --quiet: #52697d;
+      --paper: #fff;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100dvh;
+      min-height: 490px;
+      background: #f1f5f7;
+      color: #183249;
+      font:
+        14px/1.55 'Segoe UI',
+        'Microsoft YaHei UI',
+        system-ui,
+        sans-serif;
+    }
+    header,
+    section,
+    nav,
+    button,
+    .brand,
+    .actions,
+    footer {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      padding: 14px 2.3%;
+      gap: 18px;
+      background: white;
+      border-bottom: 1px solid var(--stroke);
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 700;
+      gap: 9px;
+      letter-spacing: -0.7px;
+    }
+    .brand svg {
+      width: 36px;
+      height: 36px;
+    }
+    select,
+    button {
+      font: inherit;
+      padding: 7px 12px;
+      cursor: pointer;
+      color: inherit;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 6px;
+    }
+    select {
+      font-weight: 600;
+      max-width: 45vw;
+    }
+    button {
+      gap: 6px;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    button.primary:hover:not(:disabled) {
+      background: #015b4c;
+      color: white;
+    }
+    button svg {
+      width: 17px;
+      height: 17px;
+    }
+    .actions {
+      margin-left: auto;
+      gap: 9px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(340px, 30%) minmax(0, 1fr);
+      gap: 17px;
+      margin: 19px 2.3%;
+      min-height: 0;
+    }
+    section {
+      background: var(--paper);
+      overflow: hidden;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+    }
+    nav {
+      padding: 12px 17px;
+      min-height: 55px;
+      gap: 7px;
+      border-bottom: 1px solid var(--stroke);
+      flex-wrap: wrap;
+    }
+    h1,
+    h2 {
+      font-weight: 640;
+      margin: 0 auto 0 0;
+      font-size: 15px;
+    }
+    nav button {
+      font-size: 13px;
+      padding: 4px 9px;
+    }
+    #source {
+      flex: 1;
+      resize: none;
+      padding: 17px;
+      border: none;
+      outline-offset: -3px;
+      color: #22456a;
+      font:
+        14px/1.72 'Cascadia Mono',
+        Consolas,
+        'Microsoft YaHei',
+        monospace;
+      white-space: pre;
+      overflow: auto;
+      tab-size: 2;
+    }
+    #graph {
+      background: radial-gradient(#cfdfe7 1px, transparent 1px) 0 0/16px 16px #f7fafc;
+      flex: 1;
+      min-height: 0;
+    }
+    #info {
+      overflow-wrap: anywhere;
+    }
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 12px 18px;
+      min-height: 46px;
+      font-size: 13px;
+      max-height: 25%;
+      overflow: auto;
+      color: var(--quiet);
+      display: block;
+    }
+    #status {
+      color: var(--accent);
+    }
+    #status.error {
+      color: #ae392d;
+      background: #fff4f0;
+      overflow-wrap: anywhere;
+    }
+    #stats {
+      color: var(--quiet);
+      margin-right: 10px;
+      font-size: 13px;
+    }
+    #graph g:focus-visible {
+      outline: 2px solid #2a6fb0;
+    }
+    @media (max-width: 850px) {
+      header {
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 10px;
+      }
+      .brand {
+        font-size: 20px;
+      }
+      main {
+        grid-template-columns: 100%;
+        grid-template-rows: 65dvh 55dvh;
+        gap: 12px;
+        margin: 12px;
+      }
+      section + section {
+        grid-row: 1;
+      }
+      body {
+        height: auto;
+      }
+      .actions {
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      nav {
+        gap: 4px;
+        padding: 9px;
+      }
+      #stats {
+        margin-right: 4px;
+        font-size: 12px;
+      }
+      button,
+      select {
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="#077767"
+          stroke-width="3"
+          d="M8 20C22 20 16 8 31 8M8 20C22 20 16 32 31 32"
+        />
+        <rect x="1" y="12" width="15" height="16" rx="4" fill="#077767" />
+        <circle fill="#077767" cx="32" cy="8" r="6" />
+        <circle fill="#8060bd" cx="32" cy="32" r="6" /></svg
+      >RouteDAG
+    </div>
+    <select id="example" aria-label="选择示例"></select>
+    <div class="actions">
+      <button id="import">导入 JSON</button
+      ><input id="file" hidden type="file" accept=".json,application/json" />
+      <button id="html">导出 HTML</button>
+      <button class="primary" id="svg">
+        <svg
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          fill="none"
+        >
+          <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" /></svg
+        >导出 SVG
+      </button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <nav>
+        <h2>图数据</h2>
+        <button id="format">格式化</button><button id="save">保存 JSON</button>
+      </nav>
+      <textarea id="source" spellcheck="false" aria-label="JSON"></textarea>
+      <footer id="status" role="status"></footer>
+    </section>
+    <section>
+      <nav>
+        <h1>自动全图</h1>
+        <span id="stats"></span><button id="less" aria-label="缩小">−</button
+        ><button id="fit">适应画布</button><button id="more" aria-label="放大">＋</button>
+      </nav>
+      <div id="graph"></div>
+      <footer id="info" aria-live="polite"></footer>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</html>

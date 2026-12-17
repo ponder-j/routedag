@@ -1,0 +1,4 @@
+interface:
+  display_name: "RouteDAG"
+  short_description: "Draw layered dependency graphs from JSON or text"
+  default_prompt: "Use $routedag to turn my dependencies into an interactive diagram and an SVG."

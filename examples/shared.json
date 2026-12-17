@@ -1,0 +1,24 @@
+{
+  "title": "Shared dependencies",
+  "nodes": [
+    {
+      "id": "report",
+      "label": "Report",
+      "dependsOn": ["chart", "summary"]
+    },
+    {
+      "id": "chart",
+      "label": "Chart",
+      "dependsOn": ["data"]
+    },
+    {
+      "id": "summary",
+      "label": "Summary",
+      "dependsOn": ["data"]
+    },
+    {
+      "id": "data",
+      "label": "Dataset"
+    }
+  ]
+}

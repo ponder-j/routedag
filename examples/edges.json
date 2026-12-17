@@ -1,0 +1,55 @@
+{
+  "title": "Release pipeline",
+  "nodes": [
+    {
+      "id": "release",
+      "label": "Release"
+    },
+    {
+      "id": "test",
+      "label": "Test suite",
+      "status": "running"
+    },
+    {
+      "id": "build",
+      "label": "Build"
+    },
+    {
+      "id": "scan",
+      "label": "Static analysis"
+    },
+    {
+      "id": "git",
+      "label": "Source tree"
+    }
+  ],
+  "edges": [
+    {
+      "from": "release",
+      "to": "test",
+      "label": "Check tests"
+    },
+    {
+      "from": "release",
+      "to": "scan",
+      "label": "Check rules"
+    },
+    {
+      "from": "test",
+      "to": "build"
+    },
+    {
+      "from": "scan",
+      "to": "git"
+    },
+    {
+      "from": "build",
+      "to": "git"
+    },
+    {
+      "from": "release",
+      "to": "git",
+      "label": "Tag commit"
+    }
+  ]
+}
